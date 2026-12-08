@@ -70,7 +70,7 @@
     "@vercel/routing-utils": "6.6.1",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10",
-    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import-x": "https://pkg.pr.new/eslint-plugin-import-x@72540485d12bea99039f30a636ace9ab8ce84ead",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^31.0.1",
