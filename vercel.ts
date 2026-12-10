@@ -3,6 +3,7 @@ import { validateApiBaseUrl } from "./config/api-url";
 type VercelConfig = {
   framework: "vite";
   outputDirectory: string;
+  git: { deploymentEnabled: Record<string, boolean> };
   rewrites: { source: string; destination: string }[];
   headers: { source: string; headers: { key: string; value: string }[] }[];
 };
@@ -12,6 +13,8 @@ export function createVercelConfig(apiBaseUrl: string | undefined): VercelConfig
   return {
     framework: "vite",
     outputDirectory: "dist",
+    // 本番環境の廃止に伴い、Production Branch（main）への push による本番自動デプロイを止める。
+    git: { deploymentEnabled: { main: false } },
     // 実ファイルの欠落を index.html に書き換えると、JS や font の読み込み失敗が HTML として隠れる。
     rewrites: [{ source: "/((?!assets/|fonts/|.*\\.[^/]+$).*)", destination: "/index.html" }],
     headers: [{

@@ -2,7 +2,11 @@
 
 フロントエンドはViteで `dist/` にビルドし、Vercelから静的配信します。`vercel.ts` はSPAの深いURLを `index.html` にrewriteし、拡張子付き静的ファイルと `assets/`・`fonts/` は除外します。全パスへCSPとセキュリティヘッダーを付けます。Next.jsのサーバー実行環境は必要ありません。
 
-## 本番設定
+## 本番デプロイの停止
+
+本番環境の廃止に伴い、`vercel.ts` の `git.deploymentEnabled` で `main` への push による本番自動デプロイを停止しています。GitHub の `Production` Environment とデプロイ履歴も削除済みです。`main` 以外のブランチのPreviewデプロイは継続します。本番を再開する場合は `main: false` を外し、下記の本番設定を確認してください。
+
+## 本番設定（停止前）
 
 VercelのFramework Presetは **Vite**、Production Branchは `main`、Output Directoryは `dist` に設定します。Environment VariablesのProductionに `VITE_API_BASE_URL=https://api.stockviewapp.com` を登録します。Previewは利用するAPIのURLを別途設定しますが、現状の認証制限は下記の通りです。旧 `NEXT_PUBLIC_API_BASE_URL` は参照しません。変数はビルド時にバンドルへ組み込まれ、変更後は再ビルドが必要です。未設定・不正URLではビルドが失敗し、`vercel.ts` は同じ変数のoriginをCSPの `connect-src` に使います。
 

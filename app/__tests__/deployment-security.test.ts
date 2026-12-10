@@ -24,6 +24,7 @@ it.each(["https://api.example.com", "https://api.other.example/v1"])(
     const headers = Object.fromEntries(headerRule?.headers.map(({ key, value }) => [key, value]) ?? []);
     expect(config.framework).toBe("vite");
     expect(config.outputDirectory).toBe("dist");
+    expect(config.git.deploymentEnabled).toEqual({ main: false });
     expect(config.rewrites?.[0].destination).toBe("/index.html");
     expect(headerRule?.source).toBe("/(.*)");
     expect(headers).toMatchObject({
