@@ -56,7 +56,7 @@ AGENTS.md を共通指示の正本とし、`CLAUDE.md` は `@AGENTS.md` で参�
 ├── index.html                  # SPAのHTMLエントリ
 ├── public/theme-init.js        # 描画前のテーマ初期化
 ├── vite.config.ts              # 開発サーバー・本番ビルド
-├── vercel.ts                   # 静的配信・SPA rewrite・API URL由来のCSP/headers
+├── vercel.ts                   # 静的配信・SPA rewrite・API URL由来のCSP/headers・本番自動デプロイ停止
 ├── scripts/                    # 開発環境確認・OpenAPI 同期
 └── openapi/
     └── openapi.yaml            # バックエンドAPI仕様（schema.ts の生成元）
